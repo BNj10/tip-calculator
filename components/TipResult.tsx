@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/util";
+import {Button} from "@/components/ui/button"
 
 interface TipResultProps {
   tipAmount?: number;
@@ -15,10 +16,9 @@ export const TipResult: React.FC<TipResultProps> = ({
   return (
     <div
       className={cn(
-        "bg-[var(--green-900)] text-white rounded-2xl p-6 flex flex-col justify-between"
+        "bg-[var(--green-900)] text-white rounded-xl p-6 flex flex-col justify-between w-full max-w-md"
       )}
     >
-      {/* Top Section */}
       <div className="space-y-4">
         <div className="flex justify-between items-center">
           <div>
@@ -39,8 +39,11 @@ export const TipResult: React.FC<TipResultProps> = ({
             ${totalPerPerson.toFixed(2)}
           </p>
         </div>
+        <div className="flex flex-col-reverse h-40">
+            <Button onClick={onReset}>RESET</Button>
+        </div>
       </div>
-      {/* Bottom Section */}
+      
       </div>
   );
 };
