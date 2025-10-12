@@ -8,6 +8,7 @@ interface InputProps
   label?: string;
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
+  error?: string;
 }
 
 const inputVariants = cva(
@@ -36,13 +37,22 @@ const inputVariants = cva(
 );
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, variant, inputSize, label, iconLeft, ...props }, ref) => {
+    ({ className, variant, inputSize, label, iconLeft, error, ...props }, ref) => {
     return (
       <div className={cn("w-full", className)}>
-        {label && (
-          <label className="block text-sm font-bold text-[var(--grey-500)] mb-2">
-            {label}
-          </label>
+        {(label || error) && (
+          <div className="flex justify-between mb-2">
+            {label && (
+              <label className="text-sm font-bold text-[var(--grey-500)]">
+                {label}
+              </label>
+            )}
+            {error && (
+              <span className="text-sm text-red-500 font-bold">
+                {error}
+              </span>
+            )}
+          </div>
         )}
 
         <div className="relative flex items-center">

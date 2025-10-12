@@ -14,7 +14,7 @@ export default function TipCalculator() {
     setTip("");
     setPeople("");
   };
-
+  const isInvalid = !people || Number(people) === 0;
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--grey-200)]">
       <h1 className="text-[28px] font-extrabold text-[var(--green-900)] tracking-[0.5em] mb-10 text-center">
@@ -29,6 +29,7 @@ export default function TipCalculator() {
                 onTipChange={setTip}
                 people={people}
                 onPeopleChange={setPeople}
+                isInvalid={isInvalid}
               />
           </div>
           <div className="flex-1">

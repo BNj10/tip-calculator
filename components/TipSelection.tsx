@@ -10,6 +10,7 @@ interface TipSelectionProps {
   onPeopleChange: (value: string) => void;
   tipPercent: number | string;
   onTipChange: (value: string) => void;
+  isInvalid: boolean;
 }
 
 export default function TipSelection({
@@ -19,6 +20,7 @@ export default function TipSelection({
   onPeopleChange,
   tipPercent,
   onTipChange,
+  isInvalid,
 }: TipSelectionProps) {
   const tipPercentages = [5, 10, 15, 25, 50];
 
@@ -65,11 +67,14 @@ export default function TipSelection({
           type="number"
           placeholder="0"
           label="Number of People"
+          variant={isInvalid ? "danger" : "primary"}
+          error={isInvalid ? "Can't be zero" : undefined}
           iconLeft={<Image src="/icon-person.svg" alt="Person" width={10} height={10} />}
           value={people}
           onChange={(e) => onPeopleChange(e.target.value)}
         />
       </div>
+
     </div>
   );
 }
