@@ -11,30 +11,32 @@ interface InputProps
 }
 
 const inputVariants = cva(
-  "rounded-lg font-bold text-2xl transition outline-none border-2 border-transparent focus:border-[var(--green-400)] text-right",
+
+  "rounded-lg font-bold transition outline-none border-transparent focus:border-[var(--green-400)] text-right px-2",
   {
     variants: {
       variant: {
-        primary: "bg-[var(--grey-200)] text-[var(--green-900)]",
-        danger: "border-red-500 text-red-500 focus:border-red-500",
+        primary:
+          "bg-[var(--grey-200)] text-[var(--green-900)] placeholder:text-[var(--grey-500)]",
+        secondary:
+          "bg-[var(--grey-200)] text-[var(--green-900)] placeholder:text-[var(--grey-500)] placeholder:text-center",
+        danger:
+          "border-red-500 text-red-500 focus:border-red-500 placeholder:text-red-300",
       },
-        inputSize: {
-        default: "h-12 w-full",
-        sm: "h-10 px-4 text-lg",
+      inputSize: {
+        sm: "h-12 w-[100px] text-lg", 
+        default: "h-10 w-full text-xl px-4", 
       },
     },
     defaultVariants: {
       variant: "primary",
-      inputSize: "default",
+      inputSize: "default", 
     },
   }
 );
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  (
-    { className, variant, inputSize, label, iconLeft, ...props },
-    ref
-  ) => {
+  ({ className, variant, inputSize, label, iconLeft, ...props }, ref) => {
     return (
       <div className={cn("w-full", className)}>
         {label && (
@@ -43,21 +45,22 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="relative flex items-center">
           {iconLeft && (
-            <span className="flex items-center justify-center w-10 h-10 text-[var(--grey-500)]">
+            <div className="absolute left-3 text-gray-400 flex items-center pointer-events-none">
               {iconLeft}
-            </span>
+            </div>
           )}
 
-            <input
-                ref={ref}
-                {...props}
-                className={cn(
-                inputVariants({ variant, inputSize }),
-                "flex-1 px-4 placeholder:text-[var(--grey-500)] placeholder:opacity-100 focus:placeholder-opacity-0 transition-opacity",
-                )}
-            />
+          <input
+            ref={ref}
+            {...props}
+            className={cn(
+              inputVariants({ variant, inputSize }),
+              "flex-1 placeholder:opacity-100 focus:placeholder-opacity-0 transition-opacity",
+              iconLeft ? "pl-10" : ""
+            )}
+          />
         </div>
       </div>
     );
