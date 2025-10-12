@@ -1,10 +1,12 @@
-import Image from "next/image";
-import {TipResult} from "@/components/TipResult"
+"use client";
+
+import TipCalculator from "@/components/TipCalculator";
+
 export default function Home() {
 
   return (
     <>
-      <TipResult/>
+      <TipCalculator/>
     </>
   );
 }
