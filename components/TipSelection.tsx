@@ -36,6 +36,9 @@ export default function TipSelection({
       </div>
 
       <div className="space-y-1">
+         <label className="block text-sm font-bold text-[var(--grey-500)] mb-2">
+            Select Tip %
+          </label>
         <div className="grid grid-cols-3 gap-2">
           {tipPercentages.map((tip) => (
             <Button
