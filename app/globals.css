@@ -31,3 +31,8 @@ body {
   font-weight: var(--font-weight-bold);
   font-size: 24px;
 }
+
+input:focus::placeholder {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
