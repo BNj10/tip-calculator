@@ -21,13 +21,40 @@ export default function useTipCalculator(initial?: {
     typeof v === 'number' ? v : Number(String(v).replace(/[^0-9.]/g, '')) || 0;
 
   const calc = React.useMemo<TipResult>(() => {
+
+    const peopleProvided = String(people).trim() !== '';
+    const billProvided = String(bill).trim() !== '';
+
+    if (!peopleProvided || !billProvided) {
+      return { tipAmountPerPerson: 0, totalPerPerson: 0 };
+    }
+
     const billNum = parse(bill);
-    const peopleNum = Math.max(1, Math.floor(parse(people))); 
+    const peopleNum = Math.floor(parse(people)); 
+
+    if (peopleNum <= 0) {
+      return { tipAmountPerPerson: 0, totalPerPerson: 0 };
+    }
+
     const tipPct = parse(tipPercent);
 
+    const hasTip =
+      tipPercent !== '' &&
+      tipPercent !== null &&
+      tipPercent !== undefined &&
+      tipPct > 0;
+
+    if (!hasTip) {
+      const totalPerPerson = billNum / peopleNum;
+      return {
+        tipAmountPerPerson: 0,
+        totalPerPerson,
+      };
+    }
+
     const tipTotal = (billNum * tipPct) / 100;
-    const tipAmountPerPerson = peopleNum > 0 ? tipTotal / peopleNum : 0;
-    const totalPerPerson = peopleNum > 0 ? (billNum + tipTotal) / peopleNum : 0;
+    const tipAmountPerPerson = tipTotal / peopleNum;
+    const totalPerPerson = (billNum + tipTotal) / peopleNum;
 
     return {
       tipAmountPerPerson,
