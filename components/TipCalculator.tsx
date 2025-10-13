@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import TipSelection from "@/components/TipSelection";
 import { TipResult } from "@/components/TipResult";
 import useTipCalculator from "@/hooks/useTipCalculator"
