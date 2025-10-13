@@ -13,7 +13,7 @@ interface InputProps
 
 const inputVariants = cva(
 
-  "rounded-lg font-bold transition outline-none border-transparent focus:border-[var(--green-400)] text-right px-2",
+  "rounded-lg font-bold transition outline-none border-transparent border-2 focus:border-[var(--green-400)] text-right px-2",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const inputVariants = cva(
         secondary:
           "bg-[var(--grey-200)] text-[var(--green-900)] placeholder:text-[var(--grey-500)] placeholder:text-center",
         danger:
-          "border-red-500 text-red-500 focus:border-red-500 placeholder:text-red-300",
+          "border-red-500 text-[var(--green-900)] bg-[var(--grey-200)] focus:border-red-500 placeholder:text-[var(--grey-200)]",
       },
       inputSize: {
         sm: "h-12 w-[100px] text-lg", 
