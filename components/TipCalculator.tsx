@@ -3,18 +3,13 @@
 import React, { useState } from "react";
 import TipSelection from "@/components/TipSelection";
 import { TipResult } from "@/components/TipResult";
+import useTipCalculator from "@/hooks/useTipCalculator"
 
 export default function TipCalculator() {
-  const [bill, setBill] = useState<number | string>("");
-  const [tip, setTip] = useState<number | string>("");
-  const [people, setPeople] = useState<number | string>("");
+    const { bill, setBill, people, setPeople, tipPercent, setTipPercent, result, reset } =
+    useTipCalculator()
 
-  const handleReset = () => {
-    setBill("");
-    setTip("");
-    setPeople("");
-  };
-  const isInvalid = !people || Number(people) === 0;
+    const isInvalid = !people || Number(people) === 0;
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--grey-200)]">
       <h1 className="text-[28px] font-extrabold text-[var(--green-900)] tracking-[0.5em] mb-10 text-center">
@@ -25,15 +20,19 @@ export default function TipCalculator() {
             <TipSelection
                 bill={bill}
                 onBillChange={setBill}
-                tipPercent={tip}  
-                onTipChange={setTip}
+                tipPercent={tipPercent}  
+                onTipChange={setTipPercent}
                 people={people}
                 onPeopleChange={setPeople}
                 isInvalid={isInvalid}
               />
           </div>
           <div className="flex-1">
-          <TipResult onReset={handleReset} />
+          <TipResult
+            tipAmount={result.tipAmountPerPerson}
+            totalPerPerson={result.totalPerPerson}
+            onReset={reset}
+          />
         </div>
         </div>
     </div>
