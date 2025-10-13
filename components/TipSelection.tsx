@@ -66,12 +66,17 @@ export default function TipSelection({
         <Input
           type="number"
           placeholder="0"
+
           label="Number of People"
           variant={isInvalid ? "danger" : "primary"}
           error={isInvalid ? "Can't be zero" : undefined}
           iconLeft={<Image src="/icon-person.svg" alt="Person" width={10} height={10} />}
           value={people}
-          onChange={(e) => onPeopleChange(e.target.value)}
+          onChange={(e) => {
+            const value = e.target.value;
+            if (Number(value) < 0) return;
+            onPeopleChange(e.target.value);
+          }}
         />
       </div>
 
